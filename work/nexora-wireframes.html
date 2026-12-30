@@ -1,0 +1,131 @@
+<div id="nexora-wireframes">
+  <style>
+    #nexora-wireframes {
+      --wf-ink: var(--foreground);
+      --wf-paper: var(--background);
+      --wf-line: color-mix(in srgb, var(--foreground) 24%, var(--background));
+      --wf-edge: color-mix(in srgb, var(--foreground) 48%, var(--background));
+      --wf-fill: color-mix(in srgb, var(--foreground) 7%, var(--background));
+      --wf-muted: color-mix(in srgb, var(--foreground) 58%, var(--background));
+      color: var(--wf-ink);
+      font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    }
+    #nexora-wireframes .wf-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    #nexora-wireframes .wf-kicker { margin:0 0 5px; color:var(--wf-muted); font:600 11px ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    #nexora-wireframes h2 { margin:0; font-size:24px; line-height:1.1; letter-spacing:-.035em; }
+    #nexora-wireframes .wf-sub { margin:7px 0 0; color:var(--wf-muted); font-size:13px; }
+    #nexora-wireframes .wf-route { display:flex; align-items:center; justify-content:center; gap:9px; flex-wrap:wrap; margin:0 0 20px; padding:12px; border:1px solid var(--wf-line); border-radius:12px; background:color-mix(in srgb,var(--wf-paper) 94%,var(--wf-ink)); }
+    #nexora-wireframes .wf-route span { color:var(--wf-muted); font-size:11px; font-weight:600; }
+    #nexora-wireframes .wf-route b { color:var(--wf-ink); font-size:11px; }
+    #nexora-wireframes .wf-route i { color:var(--wf-edge); font-style:normal; }
+    #nexora-wireframes .wf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:12px; }
+    #nexora-wireframes .wf-card { min-width:0; padding:10px; border:1px solid var(--wf-line); border-radius:13px; background:var(--wf-paper); }
+    #nexora-wireframes .wf-card-head { display:flex; align-items:baseline; gap:7px; margin-bottom:8px; }
+    #nexora-wireframes .wf-index { color:var(--wf-muted); font:600 10px ui-monospace,monospace; }
+    #nexora-wireframes h3 { margin:0; font-size:13px; line-height:1.2; }
+    #nexora-wireframes .wf-screen { width:100%; height:auto; display:block; overflow:visible; }
+    #nexora-wireframes .shell { fill:var(--wf-paper); stroke:var(--wf-edge); stroke-width:1.2; }
+    #nexora-wireframes .fill { fill:var(--wf-fill); stroke:var(--wf-line); stroke-width:1; }
+    #nexora-wireframes .rule { stroke:var(--wf-line); stroke-width:1; }
+    #nexora-wireframes .dash { fill:none; stroke:var(--wf-edge); stroke-width:1; stroke-dasharray:3 2; }
+    #nexora-wireframes .strong { fill:color-mix(in srgb,var(--wf-ink) 14%,var(--wf-paper)); stroke:var(--wf-edge); stroke-width:1; }
+    #nexora-wireframes .dot { fill:var(--wf-ink); }
+    #nexora-wireframes .wf-note { margin:7px 1px 0; color:var(--wf-muted); font-size:10px; line-height:1.35; }
+    @media (max-width:560px) {
+      #nexora-wireframes .wf-head { align-items:start; flex-direction:column; }
+      #nexora-wireframes .wf-route { justify-content:flex-start; }
+    }
+  </style>
+  <section aria-label="Nexora website wireframes">
+    <header class="wf-head">
+      <div>
+        <p class="wf-kicker">Nexora · Screen flow</p>
+        <h2>Website wireframes</h2>
+        <p class="wf-sub">From the first visit to the final standings.</p>
+      </div>
+    </header>
+    <div class="wf-route" aria-label="Main journey">
+      <b>Home</b><i aria-hidden="true">→</i><span>Create or join</span><i aria-hidden="true">→</i><b>Lobby</b><i aria-hidden="true">→</i><b>Live game</b><i aria-hidden="true">→</i><b>Results</b><i aria-hidden="true">→</i><span>Tournament · Profile</span>
+    </div>
+    <div class="wf-grid">
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">01</span><h3>Home</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Home page: navigation, copy and actions at left, game art at right, feature row below">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><path class="rule" d="M153 14h19m7 0h20m7 0h18"/>
+          <rect class="fill" x="13" y="34" width="107" height="68" rx="3"/><path class="strong" d="M20 43h74M20 51h58M20 65h91M20 72h78"/><rect class="strong" x="20" y="83" width="43" height="12" rx="3"/><rect class="fill" x="67" y="83" width="38" height="12" rx="3"/>
+          <rect class="dash" x="128" y="31" width="118" height="75" rx="3"/><circle class="fill" cx="187" cy="68" r="20"/><path class="rule" d="M154 91h66"/>
+          <rect class="fill" x="13" y="112" width="72" height="21" rx="3"/><rect class="fill" x="91" y="112" width="72" height="21" rx="3"/><rect class="fill" x="169" y="112" width="77" height="21" rx="3"/>
+        </svg>
+        <p class="wf-note">Hero, create/join actions, and game discovery.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">02</span><h3>Create room</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Create room: setup form at left and selected game preview at right">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="211" y="9" width="35" height="10" rx="3"/>
+          <path class="strong" d="M14 34h72"/><rect class="fill" x="13" y="41" width="137" height="17" rx="3"/><path class="rule" d="M13 65h31m-31 18h48"/><rect class="fill" x="13" y="70" width="137" height="12" rx="3"/>
+          <rect class="fill" x="13" y="88" width="41" height="14" rx="3"/><rect class="fill" x="58" y="88" width="41" height="14" rx="3"/><rect class="fill" x="103" y="88" width="47" height="14" rx="3"/><rect class="strong" x="13" y="111" width="137" height="20" rx="3"/>
+          <rect class="dash" x="159" y="34" width="87" height="97" rx="3"/><circle class="fill" cx="202" cy="75" r="24"/><path class="rule" d="M174 108h56m-42 7h29"/>
+        </svg>
+        <p class="wf-note">Player tag, game picker, format, and room CTA.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">03</span><h3>Join room</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Join room: code and player form at left with QR code at right">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="211" y="9" width="35" height="10" rx="3"/>
+          <rect class="fill" x="14" y="35" width="135" height="19" rx="3"/><path class="rule" d="M14 30h49m0 33h68"/><rect class="fill" x="14" y="68" width="135" height="17" rx="3"/><path class="rule" d="M14 93h37"/><rect class="fill" x="14" y="99" width="135" height="15" rx="3"/><rect class="strong" x="14" y="119" width="135" height="13" rx="3"/>
+          <rect class="fill" x="164" y="35" width="82" height="82" rx="3"/><path class="strong" d="M174 45h19v19h-19zm43 0h19v19h-19zm-43 43h19v19h-19z"/><path class="rule" d="M201 46v8m-8 12h8m7-9v9m-15 13h8m8-1v8m7-14h8m-23 15v8"/>
+        </svg>
+        <p class="wf-note">Six-digit code, nickname, avatar, and scan option.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">04</span><h3>Lobby</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Lobby: selected game panel, room code and player stage, roster on right">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="204" y="9" width="42" height="10" rx="3"/>
+          <rect class="fill" x="13" y="31" width="54" height="93" rx="3"/><path class="strong" d="M20 40h37"/><rect class="dash" x="20" y="48" width="40" height="35" rx="2"/><path class="rule" d="M20 91h33m-33 8h27"/><rect class="strong" x="20" y="108" width="40" height="9" rx="2"/>
+          <rect class="fill" x="73" y="31" width="126" height="19" rx="3"/><rect class="dash" x="73" y="55" width="126" height="50" rx="3"/><circle class="fill" cx="105" cy="81" r="10"/><circle class="fill" cx="135" cy="81" r="10"/><circle class="fill" cx="165" cy="81" r="10"/><rect class="strong" x="73" y="111" width="126" height="13" rx="3"/>
+          <rect class="fill" x="205" y="31" width="41" height="93" rx="3"/><path class="strong" d="M212 40h27"/><path class="rule" d="M212 52h26m-26 14h26m-26 14h26m-26 14h26m-26 14h22"/>
+        </svg>
+        <p class="wf-note">Room code, host controls, game details, and live roster.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">05</span><h3>Live game</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Game screen: HUD, timer, question and answer choices with live standings">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 31h250"/><rect class="fill" x="13" y="12" width="43" height="10" rx="3"/><rect class="strong" x="203" y="10" width="43" height="13" rx="4"/>
+          <rect class="dash" x="13" y="38" width="52" height="75" rx="3"/><circle class="fill" cx="39" cy="70" r="17"/><path class="rule" d="M24 96h30"/>
+          <rect class="fill" x="71" y="38" width="116" height="75" rx="3"/><path class="strong" d="M82 49h94m-86 8h79"/><rect class="fill" x="82" y="65" width="42" height="15" rx="3"/><rect class="fill" x="130" y="65" width="46" height="15" rx="3"/><rect class="fill" x="82" y="85" width="42" height="15" rx="3"/><rect class="fill" x="130" y="85" width="46" height="15" rx="3"/>
+          <rect class="fill" x="193" y="38" width="53" height="75" rx="3"/><path class="strong" d="M200 47h39"/><path class="rule" d="M200 57h39m-39 13h39m-39 13h39m-39 13h30"/>
+          <path class="rule" d="M13 123h233"/>
+        </svg>
+        <p class="wf-note">Persistent HUD, round timer, challenge, answers, standings.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">06</span><h3>Round results</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Round results: answer reveal, score change and ranked players">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="207" y="9" width="39" height="10" rx="3"/>
+          <path class="strong" d="M92 35h76m-62 7h48"/><rect class="dash" x="57" y="49" width="146" height="28" rx="3"/><path class="rule" d="M71 60h118"/>
+          <rect class="fill" x="30" y="85" width="61" height="34" rx="3"/><rect class="strong" x="99" y="79" width="61" height="40" rx="3"/><rect class="fill" x="168" y="91" width="61" height="28" rx="3"/><path class="rule" d="M36 125h48m21 0h47m21 0h48"/><rect class="strong" x="85" y="131" width="90" height="8" rx="3"/>
+        </svg>
+        <p class="wf-note">Correct answer reveal, score change, ranking, next action.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">07</span><h3>Tournament</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Tournament results: champion podium, score summary and team standings">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="207" y="9" width="39" height="10" rx="3"/>
+          <path class="strong" d="M87 35h86m-70 7h54"/><path class="rule" d="M35 120h188"/><rect class="fill" x="49" y="89" width="48" height="31" rx="3"/><rect class="strong" x="105" y="69" width="48" height="51" rx="3"/><rect class="fill" x="161" y="99" width="48" height="21" rx="3"/><circle class="strong" cx="129" cy="57" r="7"/>
+          <rect class="fill" x="20" y="126" width="52" height="8" rx="2"/><rect class="fill" x="104" y="126" width="52" height="8" rx="2"/><rect class="fill" x="188" y="126" width="52" height="8" rx="2"/>
+        </svg>
+        <p class="wf-note">Winner reveal, podium, final score, and standings.</p>
+      </article>
+      <article class="wf-card">
+        <div class="wf-card-head"><span class="wf-index">08</span><h3>Player profile</h3></div>
+        <svg class="wf-screen" viewBox="0 0 260 148" role="img" aria-label="Player profile: identity and edit action, career statistics, match history">
+          <rect class="shell" x="5" y="5" width="250" height="138" rx="5"/><path class="rule" d="M5 24h250"/><rect class="strong" x="13" y="11" width="39" height="7" rx="2"/><rect class="fill" x="207" y="9" width="39" height="10" rx="3"/>
+          <rect class="fill" x="14" y="33" width="232" height="31" rx="3"/><circle class="strong" cx="34" cy="48" r="11"/><path class="strong" d="M53 42h70m-70 8h48"/><rect class="fill" x="195" y="40" width="40" height="15" rx="3"/>
+          <rect class="fill" x="14" y="70" width="52" height="23" rx="3"/><rect class="fill" x="74" y="70" width="52" height="23" rx="3"/><rect class="fill" x="134" y="70" width="52" height="23" rx="3"/><rect class="fill" x="194" y="70" width="52" height="23" rx="3"/>
+          <rect class="dash" x="14" y="99" width="232" height="34" rx="3"/><path class="rule" d="M22 108h216m-216 8h216m-216 8h216"/>
+        </svg>
+        <p class="wf-note">Player identity, career stats, leaderboard, match history.</p>
+      </article>
+    </div>
+  </section>
+</div>

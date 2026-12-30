@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomStatus {
+  LOBBY
+  PLAYING
+  RESULTS
+  COMPLETED
+  CLOSED
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+model Player {
+  id          String   @id @default(cuid())
+  nickname    String   @db.VarChar(24)
+  guestKey    String   @unique @db.VarChar(128)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  hostedRooms GameRoom[] @relation("RoomHost")
+  memberships RoomPlayer[]
+  answers     PlayerAnswer[]
+  results     TournamentResult[]
+}
+
+model GameRoom {
+  id        String     @id @default(cuid())
+  roomCode  String     @unique @db.Char(6)
+  hostId    String
+  gameMode  String     @db.VarChar(32)
+  status    RoomStatus @default(LOBBY)
+  maxPlayers Int
+  settings  Json
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  closedAt  DateTime?
+  host      Player     @relation("RoomHost", fields: [hostId], references: [id], onDelete: Restrict)
+  players   RoomPlayer[]
+  sessions  GameSession[]
+
+  @@index([status, updatedAt])
+  @@index([hostId, createdAt])
+}
+
+model RoomPlayer {
+  roomId       String
+  playerId     String
+  nickname     String   @db.VarChar(24)
+  avatar       Int      @default(0)
+  joinedAt     DateTime @default(now())
+  lastSeenAt   DateTime @default(now())
+  disconnectedAt DateTime?
+  room         GameRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  player       Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, playerId])
+  @@index([playerId, joinedAt])
+  @@index([roomId, disconnectedAt])
+}
+
+model GameSession {
+  id          String        @id @default(cuid())
+  roomId      String
+  status      SessionStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now())
+  completedAt DateTime?
+  room        GameRoom      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  rounds      GameRound[]
+  results     TournamentResult[]
+
+  @@index([roomId, startedAt])
+  @@index([status, startedAt])
+}
+
+model GameRound {
+  id          String   @id @default(cuid())
+  sessionId   String
+  roundNumber Int
+  gameMode    String   @db.VarChar(32)
+  challengeId String   @db.VarChar(64)
+  startedAt   DateTime
+  deadlineAt  DateTime
+  endedAt     DateTime?
+  session     GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  answers     PlayerAnswer[]
+
+  @@unique([sessionId, roundNumber])
+  @@index([sessionId, startedAt])
+}
+
+model PlayerAnswer {
+  id           String   @id @default(cuid())
+  roundId      String
+  playerId     String
+  answer       Json?
+  isCorrect    Boolean
+  responseTime Int
+  points       Int
+  createdAt    DateTime @default(now())
+  round        GameRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  player       Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, playerId])
+  @@index([playerId, createdAt])
+}
+
+model TournamentResult {
+  id          String      @id @default(cuid())
+  sessionId   String
+  playerId    String
+  finalScore  Int
+  finalRank   Int
+  wins        Int         @default(0)
+  correctCount Int        @default(0)
+  totalResponseMs Int     @default(0)
+  createdAt   DateTime    @default(now())
+  session     GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, playerId])
+  @@index([playerId, createdAt])
+  @@index([finalRank, createdAt])
+}
